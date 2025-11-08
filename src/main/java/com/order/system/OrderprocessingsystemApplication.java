@@ -1,5 +1,7 @@
 package com.order.system;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,6 +18,7 @@ import java.net.UnknownHostException;
 @EnableScheduling
 public class OrderprocessingsystemApplication implements ApplicationListener<ApplicationReadyEvent> {
 
+    private static final Logger log = LoggerFactory.getLogger(OrderprocessingsystemApplication.class);
     @Autowired
     private ApplicationContext applicationContext;
 
@@ -28,9 +31,9 @@ public class OrderprocessingsystemApplication implements ApplicationListener<App
         try {
             String ip = InetAddress.getLocalHost().getHostAddress();
             int port = applicationContext.getBean(Environment.class).getProperty("server.port", Integer.class, 8080);
-            System.out.printf("%s:%d", ip, port);
+            log.error("{}:{}", ip, port);
         } catch (UnknownHostException e) {
-            e.printStackTrace();
+            log.error("UnknownHostException",e);
         }
     }
 

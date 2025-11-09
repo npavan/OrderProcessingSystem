@@ -37,6 +37,10 @@ public class OrderItem {
         return order;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public void setProductId(String productId) {
         this.productId = productId;
     }

@@ -36,6 +36,10 @@ public class Order {
         return items;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public void setStatus(OrderStatus status) {
         this.status = status;
     }
@@ -47,4 +51,5 @@ public class Order {
     public void setItems(List<OrderItem> items) {
         this.items = items;
     }
+
 }
